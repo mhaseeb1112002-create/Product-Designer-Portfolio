@@ -18,7 +18,7 @@ export const profile = {
 };
 
 export const about = {
-  lead: 'Product designer working on KYC and AML onboarding for a global identity-verification platform.',
+  lead: 'Product designer with fintech and identity-verification experience. At Programmers Force, I designed KYC and AML onboarding flows for Shufti.',
   body: [
     'I started in finance — a BBA in Finance & Accounting at Punjab University — then began earning through design, and moved fully into product design after formal UX training. That background is a direct asset now: I understand the compliance and business cost of a flow as well as the cost to the person completing it.',
     'Alongside my product work I support new designers as a Teaching Assistant on the UX certification programme at the Institute of Emerging Careers.',
@@ -70,7 +70,7 @@ export const projects = [
       ['The problem', ['The Advanced Journey Builder was unclear to users and missing capabilities that competitors already had — two separate gaps.']],
       ['What I found', ['Gap A was clarity: the flow was hard to understand. Gap B was capability: features competitors already offered were missing.']],
       ['What I did', ['Ran deep competitor research and recommended one direction that closed both gaps. I stayed involved through the build to keep it aligned with the proposed direction.']],
-      ['Outcome', ['The recommendation was built as proposed. I own the research and product strategy; a separate designer owns the interface execution.']],
+      ['Outcome', ['My competitor research informed the strategy that shipped. A teammate designed the interface.']],
       ['What I learned', ['The hardest project I have worked on at Shufti, and the clearest case of an idea that started with me. Staying close through the build — not just handing off the strategy — is what preserved the outcome.']],
     ],
   },
@@ -91,11 +91,11 @@ export const projects = [
       ['What I found', ['Auditing at this scale — the company’s entire product-page set, with senior colleagues involved — was new to me.']],
       ['What I did', [
         'AMLR pages — new pages, designed from scratch, including the decision on how content is allocated.',
-        'Case study page — researched industry standards for how Shufti should present case studies, designed to that standard and delivered to engineering. I continue to own updates to this page.',
+        'Case study page: I researched how other companies present case studies, designed Shufti’s page, and handed it off to engineering.',
         'About and Regions pages — designed both from scratch.',
         'Product page audit — audited every product page after the revamp, then found and documented the issues.',
       ]],
-      ['Outcome', ['Pages delivered to engineering and live. The case study page and its ongoing updates remain with me.']],
+      ['Outcome', ['I handed the page designs off to engineering, and the pages went live.']],
       ['What I learned', ['How to find and communicate issues clearly without being the most senior person in the room.']],
     ],
   },
@@ -152,7 +152,7 @@ export const experience = [
   {
     role: 'Product Designer',
     org: 'Programmers Force — working with Shufti',
-    dates: 'Feb 2026 – Present',
+    dates: 'Feb–Oct 2026',
     place: 'Lahore, Pakistan',
     logos: [
       { src: A('logo-shufti.png'), alt: 'Shufti', label: 'Shufti' },
