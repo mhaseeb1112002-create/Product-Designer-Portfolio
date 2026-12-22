@@ -1,0 +1,40 @@
+/* Case study pages. Colours, buttons, header and footer come from styles.css. */
+.cs-back { display: inline-flex; align-items: center; gap: 6px; margin: 16px 0 16px -14px; padding: 12px 14px; border-radius: 99px; text-decoration: none; font-size: 16px; font-weight: 500; }
+.cs-hero { position: relative; aspect-ratio: 1440 / 684; min-height: 480px; width: 100%; border-radius: 24px; overflow: hidden; }
+.cs-hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 100% 50%; }
+.cs-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 34% 48% at 13% 20%, #2D51C8 62%, rgba(45,81,200,0)); }
+.cs-title { position: absolute; left: 44px; top: 44px; width: min(32%, 430px); }
+.cs-title h1 { margin: 0; font-size: clamp(30px, 3.2vw, 48px); line-height: 1.06; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+.cs-title p { margin: 18px 0 0; font-size: 18px; line-height: 27px; }
+.cs-cap { margin: 12px 2px 0; font-size: 14px; line-height: 20px; color: var(--mu); }
+.cs-meta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px 48px; padding: 48px 0 40px; border-bottom: 1px solid var(--ln); }
+.cs-meta dl { display: flex; flex-wrap: wrap; gap: 20px 72px; margin: 0; }
+.cs-meta dt { font-size: 15px; line-height: 22px; color: var(--mu); }
+.cs-meta dd { margin: 2px 0 0; font-size: 18px; line-height: 26px; font-weight: 500; }
+.cs-btn { display: inline-flex; align-items: center; gap: 9px; height: 52px; box-sizing: border-box; padding: 0 22px 0 24px; border-radius: 99px; background: var(--br); color: var(--bi); text-decoration: none; font-size: 16px; font-weight: 500; }
+.cs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 24px; padding: 56px 0; border-bottom: 1px solid var(--ln); }
+.cs h2 { margin: 0; font-size: clamp(26px, 2.2vw, 32px); line-height: 1.2; font-weight: 500; letter-spacing: -.025em; }
+.cs p { margin: 0 0 16px; max-width: 680px; font-size: 20px; line-height: 31px; text-wrap: pretty; }
+.cs p:last-child { margin-bottom: 0; }
+.cs h3 { margin: 28px 0 4px; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -.01em; }
+.cs h3:first-child { margin-top: 0; }
+.cs-live { margin: 56px 0 0; }
+.cs-live a { display: block; border-radius: 24px; overflow: hidden; border: 1px solid var(--ln); }
+.cs-live img { display: block; width: 100%; height: auto; }
+.cs-live figcaption { margin: 12px 2px 0; font-size: 15px; line-height: 22px; color: var(--mu); }
+.cs-note { margin: 56px 0 0; max-width: 760px; font-size: 17px; line-height: 27px; color: var(--mu); }
+.cs-next { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px 32px; margin-top: 72px; padding: clamp(28px, 3.4vw, 48px); border-radius: 24px; text-decoration: none; }
+.cs-next span { grid-column: 1 / -1; font-size: 17px; }
+.cs-next strong { max-width: 720px; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.06; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+.cs-next svg { transition: transform .2s; }
+.cs-next:hover svg { transform: translateX(8px); }
+@media (max-width: 800px) {
+  .cs-hero { aspect-ratio: auto; min-height: 0; }
+  .cs-hero video { position: static; height: auto; aspect-ratio: 1.22; display: block; }
+  .cs-veil { display: none; }
+  .cs-title { position: static; width: auto; padding: 26px 24px 30px; }
+  .cs { grid-template-columns: 1fr; padding: 40px 0; }
+  .cs p { font-size: 18px; line-height: 28px; }
+  .cs-meta { padding: 36px 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cs-next svg { transition: none; } }

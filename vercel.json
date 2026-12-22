@@ -1,5 +1,6 @@
 {
   "framework": null,
+  "trailingSlash": true,
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "site",

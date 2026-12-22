@@ -9,9 +9,9 @@ const SITE = {
   iecArticle: 'https://iec.org.pk/how-a-finance-graduate-landed-a-product-design-role-at-shufti-pro/',       // full address of the IEC article
   iecStart: 'Feb 2026',         // e.g. 'Mar 2025'
   projects: {           // address of each case study
-    'product-tour': '',
-    'journey-builder': '',
-    'website-pages': '',
+    'product-tour': 'work/product-tour/',
+    'journey-builder': 'work/journey-builder/',
+    'website-pages': 'work/website-pages/',
     'iris-tax': 'https://www.behance.net/gallery/239163543/Iris-Tax-Filing-UX-Redesign-for-Simpler-Filing',
     'apply-one': 'https://www.behance.net/gallery/237671921/Apply-One-Centralized-University-Application-Portal',
   },
@@ -25,7 +25,14 @@ const SITE = {
   if (SITE.photo) picture($('[data-photo]'), SITE.photo, 'Muhammad Haseeb');
   for (const k of ['resume', 'linkedin', 'iecArticle']) if (SITE[k]) { const a = $(`[data-link="${k}"]`); a.href = SITE[k]; a.hidden = false; }
   if (SITE.iecStart) $('[data-iec-start]').textContent = SITE.iecStart + ' – now';
-  for (const [k, url] of Object.entries(SITE.projects)) if (url) { const p = $(`[data-project="${k}"]`); p.href = url; p.querySelector('.go').hidden = false; }
+  for (const [k, url] of Object.entries(SITE.projects)) if (url) {
+    const p = $(`[data-project="${k}"]`), go = p.querySelector('.go'); p.href = url; go.hidden = false;
+    if (url.startsWith('http')) { p.target = '_blank'; p.rel = 'noopener'; if (url.includes('behance.net')) go.querySelector('[data-label]').textContent = 'View on Behance'; go.querySelector('svg').outerHTML = `<svg aria-hidden="true" class="header-icon-2" width="18" height="18" viewBox="0 -960 960 960" fill="currentColor"><path d="M182.15-114.02q-27.6 0-47.86-20.27-20.27-20.26-20.27-47.86v-595.7q0-27.7 20.27-48.03 20.26-20.34 47.86-20.34h242.78q14.43 0 24.25 10.01 9.82 10.02 9.82 24.49 0 14.48-9.82 24.18-9.82 9.69-24.25 9.69H182.15v595.7h595.7v-242.78q0-14.43 9.87-24.25t24.35-9.82q14.48 0 24.31 9.82 9.84 9.82 9.84 24.25v242.78q0 27.6-20.34 47.86-20.33 20.27-48.03 20.27h-595.7Zm595.7-615.33L411.37-362.63q-10.38 10.2-23.84 9.58-13.46-.62-23.66-10.82-10.2-10.2-10.2-23.75t10.2-23.75l366.48-366.48H553.07q-14.43 0-24.25-9.87T519-812.07q0-14.48 9.82-24.31 9.82-9.84 24.25-9.84h258.84q14.4 0 24.35 9.96 9.96 9.95 9.96 24.35v258.84q0 14.43-10.01 24.25-10.02 9.82-24.49 9.82-14.48 0-24.18-9.82-9.69-9.82-9.69-24.25v-176.28Z"/></svg>`; }
+  }
+
+  /* Links to the old site (/#/work/...) still lead somewhere. */
+  const old = { 'product-tour': SITE.projects['product-tour'], 'journey-builder': SITE.projects['journey-builder'], 'website-audit': SITE.projects['website-pages'], 'iris-tax-filing': SITE.projects['iris-tax'], 'apply-one': SITE.projects['apply-one'] }[(location.hash.match(/^#\/work\/([\w-]+)/) || [])[1]];
+  if (old) location.replace(old);
 
 })();
 
