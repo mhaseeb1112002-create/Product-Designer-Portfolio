@@ -84,6 +84,7 @@ const SITE = {
   const step = (k) => {
     n = k; $('[data-demo-title]').textContent = steps[k][0]; $('[data-demo-text]').textContent = steps[k][1]; $('[data-demo-count]').textContent = `Step ${k + 1} of 3`; nb.querySelector('[data-label]').textContent = steps[k][2];
     all('[data-step]').forEach((e) => { e.toggleAttribute('hidden', +e.dataset.step !== k); }); all('[data-bar]').forEach((e) => { e.style.background = k >= +e.dataset.bar ? '#1F4FD1' : '#E3E7EF'; }); bb.toggleAttribute('hidden', k !== 1);
+  all('[data-note]').forEach((e) => { if (+e.dataset.note === k) e.setAttribute('aria-current', 'step'); else e.removeAttribute('aria-current'); });
   };
   on(nb, 'click', async () => {
     if (busy) return; if (n === 2) { step(0); return; }
