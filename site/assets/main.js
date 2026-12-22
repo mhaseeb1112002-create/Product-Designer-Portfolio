@@ -7,13 +7,13 @@ const SITE = {
   resume: '',           // e.g. 'assets/Muhammad-Haseeb-Resume.pdf'
   linkedin: 'https://www.linkedin.com/in/muhammad-haseeb-ux/', // full LinkedIn address
   iecArticle: 'https://iec.org.pk/how-a-finance-graduate-landed-a-product-design-role-at-shufti-pro/', // full address of the IEC article
-  iecStart: '',         // e.g. 'Mar 2025'
+  iecStart: 'Feb 2026',         // e.g. 'Mar 2025'
   projects: {           // address of each case study
     'product-tour': '',
     'journey-builder': '',
     'website-pages': '',
-    'iris-tax': '',
-    'apply-one': '',
+    'iris-tax': 'https://www.behance.net/gallery/239163543/Iris-Tax-Filing-UX-Redesign-for-Simpler-Filing',
+    'apply-one': 'https://www.behance.net/gallery/237671921/Apply-One-Centralized-University-Application-Portal',
   },
 };
 
