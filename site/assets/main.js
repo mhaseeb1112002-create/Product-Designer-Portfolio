@@ -3,7 +3,7 @@
    Anything left empty stays hidden on the site, so it is safe to go live.
    ------------------------------------------------------------------ */
 const SITE = {
-  photo: '',            // e.g. 'assets/haseeb.jpg', square, at least 288 x 288 px
+  photo: 'assets/haseeb.jpg',            // e.g. 'assets/haseeb.jpg', square, at least 288 x 288 px
   resume: 'assets/Muhammad-Haseeb-Resume.pdf',           // e.g. 'assets/Muhammad-Haseeb-Resume.pdf'
   linkedin: 'https://www.linkedin.com/in/muhammad-haseeb-ux/', // full LinkedIn address
   iecArticle: 'https://iec.org.pk/how-a-finance-graduate-landed-a-product-design-role-at-shufti-pro/', // full address of the IEC article
