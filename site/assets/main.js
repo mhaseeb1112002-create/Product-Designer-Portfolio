@@ -4,7 +4,7 @@
    ------------------------------------------------------------------ */
 const SITE = {
   photo: '',            // e.g. 'assets/haseeb.jpg', square, at least 288 x 288 px
-  resume: '',           // e.g. 'assets/Muhammad-Haseeb-Resume.pdf'
+  resume: 'assets/Muhammad-Haseeb-Resume.pdf',           // e.g. 'assets/Muhammad-Haseeb-Resume.pdf'
   linkedin: 'https://www.linkedin.com/in/muhammad-haseeb-ux/', // full LinkedIn address
   iecArticle: 'https://iec.org.pk/how-a-finance-graduate-landed-a-product-design-role-at-shufti-pro/', // full address of the IEC article
   iecStart: 'Feb 2026',         // e.g. 'Mar 2025'
