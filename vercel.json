@@ -4,10 +4,28 @@
   "installCommand": "",
   "buildCommand": "",
   "outputDirectory": "site",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "portfolio-muhammad-haseeb-one.vercel.app"
+        }
+      ],
+      "destination": "https://www.muhammadhaseebux.com/:path*",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)\\.(mp4|jpg|woff2)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
     }
   ]
 }
