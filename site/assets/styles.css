@@ -272,6 +272,6 @@ header:before{content:"";position:absolute;inset:0;z-index:-1;background:color-m
 .wide{display:none !important}
 .narrow{display:flex !important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
-.w>i,.lockin,.menu,[data-step],.scan,.hero *,.fin:after{animation:none !important}
+.w>i,.lockin,.menu,[data-step],.scan,.hero *,.hero *::after,.fin:after{animation:none !important}
 .film,.pn,.pn video,.ph{transform:none;transition:none}
 .brk{display:none}}
