@@ -4,7 +4,7 @@
   const swap = (b, done) => { b.querySelector('[data-icon]').hidden = done; b.querySelector('[data-icon-done]').hidden = !done; };
 
   const tb = all('[data-theme-toggle]');
-  const label = () => { const d = T.dataset.theme === 'dark'; tb.forEach((b) => { b.querySelector('[data-label]').textContent = d ? 'Light mode' : 'Dark mode'; b.querySelector('[data-moon]').hidden = d; b.querySelector('[data-sun]').hidden = !d; }); };
+  const label = () => { const d = T.dataset.theme === 'dark'; tb.forEach((b) => { b.querySelector('[data-label]').textContent = b.title = d ? 'Light mode' : 'Dark mode'; b.querySelector('[data-moon]').hidden = d; b.querySelector('[data-sun]').hidden = !d; }); };
   tb.forEach((b) => b.addEventListener('click', () => { T.dataset.theme = T.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = T.dataset.theme; } catch (e) {} label(); })); label();
 
   const mb = $('[data-menu-button]'), mp = $('[data-menu]');

@@ -23,7 +23,7 @@ const SITE = {
   /* ---------- content ---------- */
   const picture = (box, src, alt) => { const i = new Image(); i.src = src; i.alt = alt; box.replaceChildren(i); box.hidden = false; };
   if (SITE.photo) picture($('[data-photo]'), SITE.photo, 'Muhammad Haseeb');
-  for (const k of ['resume', 'linkedin', 'iecArticle']) if (SITE[k]) { const a = $(`[data-link="${k}"]`); a.href = SITE[k]; a.hidden = false; }
+  for (const k of ['resume', 'linkedin', 'iecArticle']) if (SITE[k]) R.querySelectorAll(`[data-link="${k}"]`).forEach((a) => { a.href = SITE[k]; a.hidden = false; });
   if (SITE.iecStart) $('[data-iec-start]').textContent = SITE.iecStart + ' – now';
   for (const [k, url] of Object.entries(SITE.projects)) if (url) {
     const p = $(`[data-project="${k}"]`), go = p.querySelector('.go'); p.href = url; go.hidden = false;
@@ -64,7 +64,7 @@ const SITE = {
 
   /* Dark mode: icon and label say what the button will do */
   const tb = all('[data-theme-toggle]');
-  const label = () => { const d = T.dataset.theme === 'dark'; tb.forEach((b) => { b.querySelector('[data-label]').textContent = d ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', d ? 'Light mode' : 'Dark mode'); b.querySelector('[data-moon]').toggleAttribute('hidden', d); b.querySelector('[data-sun]').toggleAttribute('hidden', !d); }); };
+  const label = () => { const d = T.dataset.theme === 'dark'; tb.forEach((b) => { b.querySelector('[data-label]').textContent = d ? 'Light mode' : 'Dark mode'; b.setAttribute('aria-label', d ? 'Light mode' : 'Dark mode'); b.title = d ? 'Light mode' : 'Dark mode'; b.querySelector('[data-moon]').toggleAttribute('hidden', d); b.querySelector('[data-sun]').toggleAttribute('hidden', !d); }); };
   tb.forEach((b) => on(b, 'click', () => { T.dataset.theme = T.dataset.theme === 'dark' ? 'light' : 'dark'; try { localStorage.theme = T.dataset.theme; } catch (e) {} label(); })); label();
 
   /* Phone menu */
@@ -105,11 +105,15 @@ const SITE = {
 
   /* Scroll: menu background, current section, back to top */
   const head = $('header'), nav = all('.nav a'), top = $('[data-top]'); let last = window.scrollY, up = false;
+  /* One pill slides to the link you point at, then back to the section you are in */
+  const ink = document.createElement('span'); ink.className = 'ink'; ink.setAttribute('aria-hidden', 'true'); $('.nav').prepend(ink); let here = null, hovering = false;
+  const slide = (l) => { if (!l) { ink.style.opacity = 0; return; } if (ink.style.opacity !== '1') { ink.style.transition = 'opacity .2s'; requestAnimationFrame(() => requestAnimationFrame(() => { ink.style.transition = ''; })); } ink.style.opacity = 1; ink.style.width = l.offsetWidth + 'px'; ink.style.transform = `translateX(${l.offsetLeft}px)`; };
+  nav.forEach((l) => on(l, 'pointerenter', () => { hovering = true; slide(l); })); on($('.nav'), 'pointerleave', () => { hovering = false; slide(here); });
   const place = () => {
     const y = window.scrollY, H = window.innerHeight; if (!live) return; if (Math.abs(y - last) > 6) { up = y < last; last = y; }
     head.toggleAttribute('data-scrolled', y > 8); top.toggleAttribute('data-show', up && y > H * 2);
     let cur = null; nav.forEach((l) => { const s = R.querySelector(l.getAttribute('href')); if (s && s.getBoundingClientRect().top < H * .5) cur = l; });
-    nav.forEach((l) => { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    nav.forEach((l) => { if (l === cur) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); }); here = cur; if (!hovering) slide(cur);
   };
   on(top, 'click', () => { window.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' }); $('[data-home]').focus({ preventScroll: true }); });
   on(window, 'scroll', place, { passive: true }); place();
@@ -120,10 +124,23 @@ const SITE = {
   /* Motion on scroll: film tilt, stacking projects, text that fills in */
   const fl = $('[data-film]'), pn = all('[data-pn]'), fw = all('.fw');
   if (live) R.setAttribute('data-live', '');
+  /* Hero and film glide towards the pointer and the scroll position, then the loop stops */
+  const hero = $('[data-hero]'), aimAt = { mx: 0, my: 0, sy: 0, k: 0 }, now = { mx: 0, my: 0, sy: 0, k: 1 }; let gliding = 0, before = 0;
+  const glide = (t) => {
+    const dt = Math.min(50, t - before || 16); before = t; let move = 0;
+    for (const n in now) { const d = aimAt[n] - now[n]; now[n] += d * (1 - Math.exp(-dt / (n === 'k' || n === 'sy' ? 110 : 190))); move = Math.max(move, Math.abs(d)); (n === 'k' ? fl : hero).style.setProperty('--' + n, now[n].toFixed(4)); }
+    gliding = move > .0006 ? requestAnimationFrame(glide) : 0;
+  };
+  const ease = () => { const H = window.innerHeight; aimAt.k = cl((fl.offsetTop - window.scrollY - H * .12) / (H * .6)); aimAt.sy = cl(window.scrollY / H); if (!gliding) { before = performance.now(); gliding = requestAnimationFrame(glide); } };
+  off.push(() => cancelAnimationFrame(gliding));
+  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    on(hero, 'pointermove', (e) => { const b = hero.getBoundingClientRect(); aimAt.mx = (e.clientX - b.left) / b.width * 2 - 1; aimAt.my = (e.clientY - b.top) / b.height * 2 - 1; ease(); });
+    on(hero, 'pointerleave', () => { aimAt.mx = aimAt.my = 0; ease(); });
+  }
   let queued = 0;
   const draw = () => {
     queued = 0; if (!live) return; const H = window.innerHeight, wide = window.innerWidth > 800;
-    fl.style.setProperty('--k', cl((fl.offsetTop - window.scrollY - H * .12) / (H * .6)).toFixed(3));
+    ease();
     pn.forEach((p, i) => { const x = pn[i + 1]; if (x) p.style.setProperty('--c', wide ? cl(1 - (x.getBoundingClientRect().top - 84) / p.offsetHeight).toFixed(3) : 0); });
     const p = cl((H * .9 - fw[0].getBoundingClientRect().top) / (H * .35)) * (fw.length + 4);
     fw.forEach((w, i) => w.style.setProperty('--o', (.6 + .4 * cl((p - i) / 4)).toFixed(2)));
