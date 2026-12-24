@@ -12,6 +12,7 @@ const SITE = {
     'product-tour': 'work/product-tour/',
     'journey-builder': 'work/journey-builder/',
     'website-pages': 'work/website-pages/',
+    'homekite': 'https://www.behance.net/gallery/260441637/Homekite-Money-Transfer-App-%28Fintech-UX-Case-Study%29',
     'iris-tax': 'https://www.behance.net/gallery/239163543/Iris-Tax-Filing-UX-Redesign-for-Simpler-Filing',
     'apply-one': 'https://www.behance.net/gallery/237671921/Apply-One-Centralized-University-Application-Portal',
   },

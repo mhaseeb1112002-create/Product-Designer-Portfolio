@@ -181,6 +181,7 @@ header:before{content:"";position:absolute;inset:0;z-index:-1;background:color-m
 .work-label-4 { background:#14224D; color:#FFFFFF; }
 .work-link-4 { background:#1D2850; color:#FFFFFF; }
 .work-label-5 { background:#FFC93C; color:#14171F; }
+.work-link-6 { background:#5F2FE8; color:#FFFFFF; }
 .work-link-5 { background:#FFE07A; color:#14171F; }
 .quote-box { margin-top:72px; }
 .quote-box-2 { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:12px; }
